@@ -1,0 +1,6 @@
+# Upload ONLY these four files to Apps Script (never test/, fixtures.json or anything else)
+**/**
+!Engine.js
+!Data.js
+!Code.js
+!appsscript.json

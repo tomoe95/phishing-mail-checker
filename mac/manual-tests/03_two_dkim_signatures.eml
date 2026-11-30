@@ -1,0 +1,25 @@
+Return-path: <bounce@esp-mailer.example>
+Original-recipient: rfc822;you@icloud.com
+Received: from p00-icloudmta-asmtp-us-west-1a-60-percent-1 by p00-icloudmta-asmtp; Sun, 29 Nov 2026 10:00:00 +0000
+X-Apple-UUID: 00000000-0000-0000-0000-000000000000
+Received: from mx.example by mx01.mail.icloud.com
+X-ICL-Score: 3.0
+Authentication-Results: bimi.icloud.com; bimi=none
+X-ARC-Info: policy=fail; arc=none
+Authentication-Results: arc.icloud.com; arc=none
+Authentication-Results: dmarc.icloud.com; dmarc=none header.from=cafe-bleu.example
+X-DMARC-Policy: v=DMARC1; p=reject
+X-DMARC-Info: pass=pass; dmarc-policy=reject
+Authentication-Results: dkim-verifier.icloud.com;
+ dkim=pass (2048-bit key) header.d=esp-mailer.example header.i=@esp-mailer.example header.b=AbCdEf12
+Authentication-Results: dkim-verifier.icloud.com;
+ dkim=pass (2048-bit key) header.d=cafe-bleu.example header.i=@cafe-bleu.example header.b=AbCdEf12
+Received-SPF: softfail (spf.icloud.com: domain of bounce@cafe-bleu.example)
+Authentication-Results: spf.icloud.com; spf=softfail (spf.icloud.com: domain of bounce@cafe-bleu.example
+ designates 192.0.2.10 as permitted sender) smtp.mailfrom=bounce@cafe-bleu.example
+From: Cafe Bleu <news@cafe-bleu.example>
+To: you@icloud.com
+Subject: =?UTF-8?B?5paw44GX44GE44Oh44OL44Ol44O844Gu44GK55+l44KJ44Gb?=
+Content-Type: text/plain; charset=ISO-2022-JP
+
+新しいメニューができました。

@@ -1,0 +1,29 @@
+Authentication-Results: spf=pass (sender IP is 198.51.100.20)
+ smtp.mailfrom=mail.rakuten.co.jp; dkim=pass (signature was verified)
+ header.d=mail.rakuten.co.jp;dmarc=pass action=none
+ header.from=mail.rakuten.co.jp;compauth=pass reason=100
+Received: from sender.example by inbound.example
+From: =?utf-8?b?5qW95aSp5biC5aC0?= <info@mail.rakuten.co.jp>
+To: you@example.com
+Subject: =?utf-8?b?44CQ5qW95aSp5biC5aC044CR44GU5rOo5paH5YaF5a6544Gu44GU56K6?=
+ =?utf-8?b?6KqN?=
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="===============6883181951442324763=="
+
+--===============6883181951442324763==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+HTML mail
+
+--===============6883181951442324763==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: base64
+MIME-Version: 1.0
+
+PHA+44GU5rOo5paH44GC44KK44GM44Go44GG44GU44GW44GE44G+44GZ44CCPC9wPjxhIGhyZWY9
+Imh0dHBzOi8vb3JkZXIubXkucmFrdXRlbi5jby5qcC8iPuizvOWFpeWxpeattOOCkuimi+OCizwv
+YT4K
+
+--===============6883181951442324763==--

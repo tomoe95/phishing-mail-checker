@@ -1,0 +1,27 @@
+Authentication-Results: mx.google.com; dkim=pass header.i=@amazon.co.jp;
+ spf=pass smtp.mailfrom=bounces.amazon.co.jp; dmarc=pass (p=QUARANTINE)
+ header.from=amazon.co.jp
+Received: from sender.example by inbound.example
+From: "Amazon.co.jp" <shipment-tracking@amazon.co.jp>
+To: you@example.com
+Subject: =?utf-8?b?44GU5rOo5paH44Gu5ZWG5ZOB44KS55m66YCB44GX44G+44GX44Gf?=
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="===============8221837711758241241=="
+
+--===============8221837711758241241==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+HTML mail
+
+--===============8221837711758241241==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: base64
+MIME-Version: 1.0
+
+PHA+44GU5rOo5paH44Gu5ZWG5ZOB44KS55m66YCB44GX44G+44GX44Gf44CCPC9wPjxhIGhyZWY9
+Imh0dHBzOi8vd3d3LmFtYXpvbi5jby5qcC9ncC95b3VyLWFjY291bnQvb3JkZXItZGV0YWlscyI+
+5rOo5paH5YaF5a6544KS56K66KqNPC9hPgo=
+
+--===============8221837711758241241==--

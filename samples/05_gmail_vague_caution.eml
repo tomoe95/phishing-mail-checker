@@ -1,0 +1,28 @@
+Authentication-Results:
+ mx.google.com; spf=none smtp.mailfrom=account-verify-center.com
+Received: from sender.example by inbound.example
+From: =?utf-8?b?44K744Kt44Ol44Oq44OG44Kj44K744Oz44K/44O8?=
+ <notice@account-verify-center.com>
+To: you@example.com
+Subject: =?utf-8?b?5pys5Lq656K66KqN44Gu44GK6aGY44GE77yI6Iez5oCl77yJ?=
+Reply-To: verify-desk@freemail.example
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="===============6787592517230503676=="
+
+--===============6787592517230503676==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+HTML mail
+
+--===============6787592517230503676==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: base64
+MIME-Version: 1.0
+
+PHA+MjTmmYLplpPku6XlhoXjgavmnKzkurrnorroqo3jgpLlrozkuobjgZfjgabjgY/jgaDjgZXj
+gYTjgII8L3A+PGEgaHJlZj0iaHR0cHM6Ly9hY2NvdW50LXZlcmlmeS1jZW50ZXIuY29tL3Zlcmlm
+eSI+56K66KqN44GZ44KLPC9hPgo=
+
+--===============6787592517230503676==--

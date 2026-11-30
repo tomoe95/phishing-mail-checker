@@ -1,0 +1,18 @@
+# 認証情報・トークン・処理記録は絶対に公開しない / never publish credentials or tokens
+credentials.json
+token.json
+outlook_token.json
+state.json
+.env
+__pycache__/
+*.html
+token_*.json
+outlook_token_*.json
+
+# Xcode build output
+mac/build/
+xcuserdata/
+.DS_Store
+
+# clasp login token (normally ~/.clasprc.json) — never commit
+.clasprc.json

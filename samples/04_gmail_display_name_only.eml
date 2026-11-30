@@ -1,0 +1,27 @@
+Authentication-Results: mx.google.com; dkim=pass
+ header.i=@secure-id-center.net; spf=pass smtp.mailfrom=secure-id-center.net;
+ dmarc=pass (p=NONE) header.from=secure-id-center.net
+Received: from sender.example by inbound.example
+From: Apple =?utf-8?b?44K144Od44O844OI?= <noreply@secure-id-center.net>
+To: you@example.com
+Subject: Apple ID =?utf-8?b?44Gu44K744Kt44Ol44Oq44OG44Kj6K2m5ZGK?=
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="===============0358226151606375448=="
+
+--===============0358226151606375448==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+HTML mail
+
+--===============0358226151606375448==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: base64
+MIME-Version: 1.0
+
+PHA+44K744Kt44Ol44Oq44OG44Kj6K2m5ZGK77ya44OR44K544Ov44O844OJ44KS5YaN6Kit5a6a
+44GX44Gm44GP44Gg44GV44GE44CCPC9wPjxhIGhyZWY9Imh0dHBzOi8vc2VjdXJlLWlkLWNlbnRl
+ci5uZXQvcmVzZXQiPuWGjeioreWumjwvYT4K
+
+--===============0358226151606375448==--

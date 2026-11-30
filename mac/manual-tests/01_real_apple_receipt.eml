@@ -1,0 +1,38 @@
+Return-path: <bounce@email.apple.com>
+Original-recipient: rfc822;you@icloud.com
+Received: from p00-icloudmta-asmtp-us-west-1a-60-percent-1 by p00-icloudmta-asmtp; Sun, 29 Nov 2026 10:00:00 +0000
+X-Apple-UUID: 00000000-0000-0000-0000-000000000000
+Received: from mx.example by mx01.mail.icloud.com
+X-ICL-Score: 3.0
+Authentication-Results: bimi.icloud.com; bimi=none
+X-ARC-Info: policy=fail; arc=none
+Authentication-Results: arc.icloud.com; arc=none
+Authentication-Results: dmarc.icloud.com; dmarc=pass header.from=email.apple.com
+X-DMARC-Policy: v=DMARC1; p=reject
+X-DMARC-Info: pass=pass; dmarc-policy=reject
+Authentication-Results: dkim-verifier.icloud.com;
+ dkim=pass (2048-bit key) header.d=email.apple.com header.i=@email.apple.com header.b=AbCdEf12
+Received-SPF: pass (spf.icloud.com: domain of bounce@email.apple.com)
+Authentication-Results: spf.icloud.com; spf=pass (spf.icloud.com: domain of bounce@email.apple.com
+ designates 192.0.2.10 as permitted sender) smtp.mailfrom=bounce@email.apple.com
+DKIM-Signature: v=1; d=email.apple.com; s=a
+Received: from apple-sender by apple-mta
+From: Apple <no_reply@email.apple.com>
+To: you@icloud.com
+Subject: Your receipt from Apple.
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="b1"
+
+--b1
+Content-Type: text/plain; charset=utf-8
+
+See the HTML version.
+
+--b1
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: base64
+
+PHA+VGhhbmsgeW91IGZvciB5b3VyIHB1cmNoYXNlLjwvcD48YSBocmVmPSJodHRwczovL3JlcG9y
+dGFwcm9ibGVtLmFwcGxlLmNvbS8iPlJlcG9ydCBhIHByb2JsZW08L2E+
+
+--b1--

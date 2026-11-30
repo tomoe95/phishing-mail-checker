@@ -1,0 +1,30 @@
+Authentication-Results:
+ dmarc.icloud.com; dmarc=pass header.from=appleid-verify-help.com
+Authentication-Results: dkim-verifier.icloud.com; dkim=pass (2048-bit key)
+ header.d=appleid-verify-help.com
+Authentication-Results:
+ spf.icloud.com; spf=pass smtp.mailfrom=appleid-verify-help.com
+Received: from sender.example by inbound.example
+From: Apple Support <no-reply@appleid-verify-help.com>
+To: you@example.com
+Subject: Your Apple ID has been locked
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="===============8649618730976368541=="
+
+--===============8649618730976368541==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+HTML mail
+
+--===============8649618730976368541==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<p>We detected an unusual sign-in. Verify your identity within 24 hours or yo=
+ur account will be suspended.</p><a href=3D"https://appleid-verify-help.com/u=
+nlock">Unlock account</a>
+
+--===============8649618730976368541==--

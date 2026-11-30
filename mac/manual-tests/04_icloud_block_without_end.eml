@@ -1,0 +1,14 @@
+Return-path: <bounce@apple.com>
+Original-recipient: rfc822;you@icloud.com
+Received: from p00-icloudmta-asmtp-us-west-1a-60-percent-1 by p00-icloudmta-asmtp; Sun, 29 Nov 2026 10:00:00 +0000
+X-Apple-UUID: 00000000-0000-0000-0000-000000000000
+Received: from mx.example by mx01.mail.icloud.com
+X-ICL-Score: 3.0
+Authentication-Results: bimi.icloud.com; bimi=none
+Authentication-Results: dmarc.icloud.com; dmarc=pass header.from=apple.com
+From: "Apple" <no_reply@apple.com>
+To: you@icloud.com
+Subject: Receipt
+Content-Type: text/plain; charset=utf-8
+
+Thanks.

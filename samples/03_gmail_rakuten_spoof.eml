@@ -1,0 +1,29 @@
+Authentication-Results: mx.google.com; dkim=none; spf=fail
+ smtp.mailfrom=bulk-sender.example; dmarc=fail (p=REJECT)
+ header.from=rakuten-card.co.jp
+Received: from sender.example by inbound.example
+Authentication-Results: mx.google.com; dkim=pass header.i=@rakuten-card.co.jp;
+ dmarc=pass header.from=rakuten-card.co.jp
+From: =?utf-8?b?5qW95aSp44Kr44O844OJ?= <info@mail.rakuten-card.co.jp>
+To: you@example.com
+Subject: =?utf-8?b?44GK5pSv5omV44GE5oOF5aCx44Gu5pu05paw44Gu44GK6aGY44GE?=
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="===============6595293114112127118=="
+
+--===============6595293114112127118==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+HTML mail
+
+--===============6595293114112127118==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: base64
+MIME-Version: 1.0
+
+PHA+44GK5pSv5omV44GE5pa55rOV44KS5pu05paw44GX44Gm44GP44Gg44GV44GE44CC6Iez5oCl
+44GU5a++5b+c44GP44Gg44GV44GE44CCPC9wPjxhIGhyZWY9Imh0dHA6Ly8yMDMuMC4xMTMuNS9y
+YWt1dGVuL2xvZ2luIj5odHRwczovL3d3dy5yYWt1dGVuLWNhcmQuY28uanAvPC9hPgo=
+
+--===============6595293114112127118==--

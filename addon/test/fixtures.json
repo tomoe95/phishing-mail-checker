@@ -1,0 +1,938 @@
+[
+ {
+  "name": "01_gmail_amazon_real.eml",
+  "provider": "gmail",
+  "mail": {
+   "authResults": [
+    "mx.google.com; dkim=pass header.i=@amazon.co.jp; spf=pass smtp.mailfrom=bounces.amazon.co.jp; dmarc=pass (p=QUARANTINE) header.from=amazon.co.jp"
+   ],
+   "from": "\"Amazon.co.jp\" <shipment-tracking@amazon.co.jp>",
+   "replyTo": "",
+   "subject": "ご注文の商品を発送しました",
+   "text": "HTML mail\n",
+   "html": "<p>ご注文の商品を発送しました。</p><a href=\"https://www.amazon.co.jp/gp/your-account/order-details\">注文内容を確認</a>\n"
+  },
+  "expected": {
+   "verdict": "OFFICIAL",
+   "score": 0,
+   "reasons": [
+    "r.official:0"
+   ]
+  }
+ },
+ {
+  "name": "02_gmail_amazon_lookalike.eml",
+  "provider": "gmail",
+  "mail": {
+   "authResults": [
+    "mx.google.com; dkim=pass header.i=@amaz0n-co-jp.com; spf=pass smtp.mailfrom=amaz0n-co-jp.com; dmarc=pass (p=NONE) header.from=amaz0n-co-jp.com"
+   ],
+   "from": "\"Amazon.co.jp\" <support@amaz0n-co-jp.com>",
+   "replyTo": "",
+   "subject": "【重要】アカウントが停止されました",
+   "text": "HTML mail\n",
+   "html": "<p>異常なログインを検知したため、アカウントが停止されました。24時間以内に本人確認を行ってください。</p><a href=\"https://amaz0n-co-jp.com/signin\">本人確認はこちら</a>\n"
+  },
+  "expected": {
+   "verdict": "DANGER",
+   "score": 125,
+   "reasons": [
+    "r.link_lookalike:50",
+    "r.lookalike_from:60",
+    "r.urgent:15"
+   ]
+  }
+ },
+ {
+  "name": "03_gmail_rakuten_spoof.eml",
+  "provider": "gmail",
+  "mail": {
+   "authResults": [
+    "mx.google.com; dkim=none; spf=fail smtp.mailfrom=bulk-sender.example; dmarc=fail (p=REJECT) header.from=rakuten-card.co.jp",
+    "mx.google.com; dkim=pass header.i=@rakuten-card.co.jp; dmarc=pass header.from=rakuten-card.co.jp"
+   ],
+   "from": "楽天カード <info@mail.rakuten-card.co.jp>",
+   "replyTo": "",
+   "subject": "お支払い情報の更新のお願い",
+   "text": "HTML mail\n",
+   "html": "<p>お支払い方法を更新してください。至急ご対応ください。</p><a href=\"http://203.0.113.5/rakuten/login\">https://www.rakuten-card.co.jp/</a>\n"
+  },
+  "expected": {
+   "verdict": "DANGER",
+   "score": 150,
+   "reasons": [
+    "r.dmarc_fail_brand:70",
+    "r.link_ip:30",
+    "r.link_mismatch:35",
+    "r.urgent:15"
+   ]
+  }
+ },
+ {
+  "name": "04_gmail_display_name_only.eml",
+  "provider": "gmail",
+  "mail": {
+   "authResults": [
+    "mx.google.com; dkim=pass header.i=@secure-id-center.net; spf=pass smtp.mailfrom=secure-id-center.net; dmarc=pass (p=NONE) header.from=secure-id-center.net"
+   ],
+   "from": "Apple サポート <noreply@secure-id-center.net>",
+   "replyTo": "",
+   "subject": "Apple ID のセキュリティ警告",
+   "text": "HTML mail\n",
+   "html": "<p>セキュリティ警告：パスワードを再設定してください。</p><a href=\"https://secure-id-center.net/reset\">再設定</a>\n"
+  },
+  "expected": {
+   "verdict": "DANGER",
+   "score": 70,
+   "reasons": [
+    "r.display_name:60",
+    "r.urgent:10"
+   ]
+  }
+ },
+ {
+  "name": "05_gmail_vague_caution.eml",
+  "provider": "gmail",
+  "mail": {
+   "authResults": [
+    "mx.google.com; spf=none smtp.mailfrom=account-verify-center.com"
+   ],
+   "from": "セキュリティセンター <notice@account-verify-center.com>",
+   "replyTo": "verify-desk@freemail.example",
+   "subject": "本人確認のお願い（至急）",
+   "text": "HTML mail\n",
+   "html": "<p>24時間以内に本人確認を完了してください。</p><a href=\"https://account-verify-center.com/verify\">確認する</a>\n"
+  },
+  "expected": {
+   "verdict": "CAUTION",
+   "score": 35,
+   "reasons": [
+    "r.dmarc_unknown:10",
+    "r.reply_to:10",
+    "r.urgent:15"
+   ]
+  }
+ },
+ {
+  "name": "06_gmail_cafe_newsletter.eml",
+  "provider": "gmail",
+  "mail": {
+   "authResults": [
+    "mx.google.com; dkim=pass header.i=@cafe-mimosa.example.jp; spf=pass smtp.mailfrom=cafe-mimosa.example.jp; dmarc=pass (p=NONE) header.from=cafe-mimosa.example.jp"
+   ],
+   "from": "カフェ・ミモザ <news@cafe-mimosa.example.jp>",
+   "replyTo": "",
+   "subject": "12月の新メニューのお知らせ",
+   "text": "HTML mail\n",
+   "html": "<p>冬限定のホットチョコレートが登場します。</p><a href=\"https://cafe-mimosa.example.jp/menu\">メニューを見る</a>\n"
+  },
+  "expected": {
+   "verdict": "UNKNOWN",
+   "score": 0,
+   "reasons": []
+  }
+ },
+ {
+  "name": "07_outlook_rakuten_real.eml",
+  "provider": "outlook",
+  "mail": {
+   "authResults": [
+    "spf=pass (sender IP is 198.51.100.20) smtp.mailfrom=mail.rakuten.co.jp; dkim=pass (signature was verified) header.d=mail.rakuten.co.jp;dmarc=pass action=none header.from=mail.rakuten.co.jp;compauth=pass reason=100"
+   ],
+   "from": "楽天市場 <info@mail.rakuten.co.jp>",
+   "replyTo": "",
+   "subject": "【楽天市場】ご注文内容のご確認",
+   "text": "HTML mail\n",
+   "html": "<p>ご注文ありがとうございます。</p><a href=\"https://order.my.rakuten.co.jp/\">購入履歴を見る</a>\n"
+  },
+  "expected": {
+   "verdict": "OFFICIAL",
+   "score": 0,
+   "reasons": [
+    "r.official:0"
+   ]
+  }
+ },
+ {
+  "name": "08_outlook_amazon_spoof_en.eml",
+  "provider": "outlook",
+  "mail": {
+   "authResults": [
+    "spf=fail (sender IP is 192.0.2.66) smtp.mailfrom=amazon.com; dkim=none (message not signed) header.d=none;dmarc=fail action=oreject header.from=amazon.com;compauth=fail reason=000",
+    "spf=pass (sender IP is 192.0.2.66) smtp.mailfrom=amazon.com; dkim=pass (signature was verified) header.d=amazon.com;dmarc=pass action=none header.from=amazon.com;compauth=pass reason=100"
+   ],
+   "from": "Amazon <account-update@amazon.com>",
+   "replyTo": "",
+   "subject": "Action required: your account has been locked",
+   "text": "HTML mail\n",
+   "html": "<p>We noticed unusual activity. Your account has been locked. Please verify your identity within 24 hours.</p><a href=\"https://amazon-account-review.com/login\">https://www.amazon.com/your-account</a>\n"
+  },
+  "expected": {
+   "verdict": "DANGER",
+   "score": 170,
+   "reasons": [
+    "r.dmarc_fail_brand:70",
+    "r.link_lookalike:50",
+    "r.link_mismatch:35",
+    "r.urgent:15"
+   ]
+  }
+ },
+ {
+  "name": "09_outlook_bestguess.eml",
+  "provider": "outlook",
+  "mail": {
+   "authResults": [
+    "spf=pass (sender IP is 198.51.100.7) smtp.mailfrom=riverside-gym.example.com; dkim=none (message not signed) header.d=none;dmarc=bestguesspass action=none header.from=riverside-gym.example.com;compauth=pass reason=109"
+   ],
+   "from": "Local Gym <info@riverside-gym.example.com>",
+   "replyTo": "",
+   "subject": "Your membership card is ready",
+   "text": "HTML mail\n",
+   "html": "<p>Pick up your card at the front desk.</p><a href=\"https://riverside-gym.example.com/\">Website</a>\n"
+  },
+  "expected": {
+   "verdict": "UNKNOWN",
+   "score": 10,
+   "reasons": [
+    "r.dmarc_unknown:10"
+   ]
+  }
+ },
+ {
+  "name": "10_icloud_apple_real.eml",
+  "provider": "icloud",
+  "mail": {
+   "authResults": [
+    "dmarc.icloud.com; dmarc=pass header.from=email.apple.com",
+    "dkim-verifier.icloud.com; dkim=pass (2048-bit key) header.d=email.apple.com header.i=@email.apple.com",
+    "spf.icloud.com; spf=pass (spf.icloud.com: domain of bounce@email.apple.com designates 17.0.0.1 as permitted sender) smtp.mailfrom=bounce@email.apple.com"
+   ],
+   "from": "Apple <no_reply@email.apple.com>",
+   "replyTo": "",
+   "subject": "Your receipt from Apple.",
+   "text": "HTML mail\n",
+   "html": "<p>Thank you for your purchase.</p><a href=\"https://reportaproblem.apple.com/\">Report a problem</a>\n"
+  },
+  "expected": {
+   "verdict": "OFFICIAL",
+   "score": 0,
+   "reasons": [
+    "r.official:0"
+   ]
+  }
+ },
+ {
+  "name": "11_icloud_apple_phish_en.eml",
+  "provider": "icloud",
+  "mail": {
+   "authResults": [
+    "dmarc.icloud.com; dmarc=pass header.from=appleid-verify-help.com",
+    "dkim-verifier.icloud.com; dkim=pass (2048-bit key) header.d=appleid-verify-help.com",
+    "spf.icloud.com; spf=pass smtp.mailfrom=appleid-verify-help.com"
+   ],
+   "from": "Apple Support <no-reply@appleid-verify-help.com>",
+   "replyTo": "",
+   "subject": "Your Apple ID has been locked",
+   "text": "HTML mail\n",
+   "html": "<p>We detected an unusual sign-in. Verify your identity within 24 hours or your account will be suspended.</p><a href=\"https://appleid-verify-help.com/unlock\">Unlock account</a>\n"
+  },
+  "expected": {
+   "verdict": "DANGER",
+   "score": 125,
+   "reasons": [
+    "r.link_lookalike:50",
+    "r.lookalike_from:60",
+    "r.urgent:15"
+   ]
+  }
+ },
+ {
+  "name": "12_icloud_spoof_with_fake_header.eml",
+  "provider": "icloud",
+  "mail": {
+   "authResults": [
+    "dmarc.icloud.com; dmarc=fail header.from=apple.com",
+    "dkim-verifier.icloud.com; dkim=none",
+    "spf.icloud.com; spf=fail smtp.mailfrom=mailer.example",
+    "dmarc.icloud.com; dmarc=pass header.from=apple.com"
+   ],
+   "from": "Apple <noreply@apple.com>",
+   "replyTo": "",
+   "subject": "Apple ID のセキュリティ警告",
+   "text": "HTML mail\n",
+   "html": "<p>パスワードを再設定してください。</p><a href=\"https://xn--pple-43d.com/reset\">https://www.apple.com/reset</a>\n"
+  },
+  "expected": {
+   "verdict": "DANGER",
+   "score": 185,
+   "reasons": [
+    "r.dmarc_fail_brand:70",
+    "r.link_lookalike:50",
+    "r.link_mismatch:35",
+    "r.link_punycode:20",
+    "r.urgent:10"
+   ]
+  }
+ },
+ {
+  "name": "x_moodle_link_not_google",
+  "provider": "gmail",
+  "mail": {
+   "authResults": [
+    "mx.google.com; dkim=pass header.i=@university.example; dmarc=pass header.from=university.example"
+   ],
+   "from": "Moodle <noreply@university.example>",
+   "replyTo": "",
+   "subject": "test",
+   "text": "",
+   "html": "<a href=\"https://download.moodle.org/mobile\">Get the app</a>\r\n"
+  },
+  "expected": {
+   "verdict": "UNKNOWN",
+   "score": 0,
+   "reasons": []
+  }
+ },
+ {
+  "name": "x_kyujinbox_own_tracking",
+  "provider": "gmail",
+  "mail": {
+   "authResults": [
+    "mx.google.com; dmarc=pass header.from=mail.kyujinbox.com"
+   ],
+   "from": "求人ボックス <info@mail.kyujinbox.com>",
+   "replyTo": "",
+   "subject": "test",
+   "text": "",
+   "html": "<a href=\"https://tr.kyujinbox.com/c?u=1\">kakaku.com</a>\r\n"
+  },
+  "expected": {
+   "verdict": "UNKNOWN",
+   "score": 0,
+   "reasons": []
+  }
+ },
+ {
+  "name": "x_unauthenticated_tracking",
+  "provider": "gmail",
+  "mail": {
+   "authResults": [
+    "mx.google.com; dmarc=fail header.from=mail.kyujinbox.com"
+   ],
+   "from": "求人ボックス <info@mail.kyujinbox.com>",
+   "replyTo": "",
+   "subject": "test",
+   "text": "",
+   "html": "<a href=\"https://tr.kyujinbox.com/c?u=1\">kakaku.com</a>\r\n"
+  },
+  "expected": {
+   "verdict": "DANGER",
+   "score": 80,
+   "reasons": [
+    "r.dmarc_fail:45",
+    "r.link_mismatch:35"
+   ]
+  }
+ },
+ {
+  "name": "x_brand_url_to_own_domain",
+  "provider": "gmail",
+  "mail": {
+   "authResults": [
+    "mx.google.com; dmarc=pass header.from=secure-notice.net"
+   ],
+   "from": "Notice <notice@secure-notice.net>",
+   "replyTo": "",
+   "subject": "test",
+   "text": "",
+   "html": "<a href=\"https://secure-notice.net/login\">https://www.amazon.co.jp/</a>\r\n"
+  },
+  "expected": {
+   "verdict": "CAUTION",
+   "score": 35,
+   "reasons": [
+    "r.link_mismatch:35"
+   ]
+  }
+ },
+ {
+  "name": "x_japanese_after_domain",
+  "provider": "gmail",
+  "mail": {
+   "authResults": [
+    "mx.google.com; dmarc=none header.from=mail.example.org"
+   ],
+   "from": "Info <info@mail.example.org>",
+   "replyTo": "",
+   "subject": "test",
+   "text": "",
+   "html": "<a href=\"https://www.booking.com/privacy\">booking.comのプライバシーポリシー</a>\r\n"
+  },
+  "expected": {
+   "verdict": "UNKNOWN",
+   "score": 10,
+   "reasons": [
+    "r.dmarc_unknown:10"
+   ]
+  }
+ },
+ {
+  "name": "x_outlook_com_format",
+  "provider": "outlook",
+  "mail": {
+   "authResults": [
+    "mx.microsoft.com 1; spf=pass (sender IP is 40.93.194.141) smtp.mailfrom=accountprotection.microsoft.com; dkim=pass (signature was verified) header.d=accountprotection.microsoft.com;dmarc=pass action=none header.from=accountprotection.microsoft.com;compauth=pass reason=100"
+   ],
+   "from": "Microsoft account team <account-security-noreply@accountprotection.microsoft.com>",
+   "replyTo": "",
+   "subject": "test",
+   "text": "",
+   "html": "<p>hello</p>\r\n"
+  },
+  "expected": {
+   "verdict": "OFFICIAL",
+   "score": 0,
+   "reasons": [
+    "r.official:0"
+   ]
+  }
+ },
+ {
+  "name": "x_real_phish_amazon_display",
+  "provider": "gmail",
+  "mail": {
+   "authResults": [
+    "mx.google.com; dmarc=pass header.from=outlook.com"
+   ],
+   "from": "\"Amazon.co.jp カスタマーサービス\" <random.sender3018@outlook.com>",
+   "replyTo": "",
+   "subject": "test",
+   "text": "",
+   "html": "<p>ご登録情報のご確認のお願い</p>\r\n"
+  },
+  "expected": {
+   "verdict": "DANGER",
+   "score": 60,
+   "reasons": [
+    "r.display_name:60"
+   ]
+  }
+ },
+ {
+  "name": "x_free_mail_apple_name",
+  "provider": "gmail",
+  "mail": {
+   "authResults": [
+    "mx.google.com; dkim=pass header.i=@icloud.com; dmarc=pass header.from=icloud.com"
+   ],
+   "from": "Apple <someone@icloud.com>",
+   "replyTo": "",
+   "subject": "test",
+   "text": "",
+   "html": "<p>hello</p>\r\n"
+  },
+  "expected": {
+   "verdict": "DANGER",
+   "score": 60,
+   "reasons": [
+    "r.display_name:60"
+   ]
+  }
+ },
+ {
+  "name": "x_typosquat_appel",
+  "provider": "gmail",
+  "mail": {
+   "authResults": [
+    "mx.google.com; dmarc=pass header.from=appel.com"
+   ],
+   "from": "Support <help@appel.com>",
+   "replyTo": "",
+   "subject": "test",
+   "text": "",
+   "html": "<p>hi</p>\r\n"
+  },
+  "expected": {
+   "verdict": "DANGER",
+   "score": 60,
+   "reasons": [
+    "r.lookalike_from:60"
+   ]
+  }
+ },
+ {
+  "name": "x_aws_tracker_matching",
+  "provider": "gmail",
+  "mail": {
+   "authResults": [
+    "mx.google.com; dmarc=pass header.from=mail.esports-english-service.gecipe.jp"
+   ],
+   "from": "eスポーツ英会話 <noreply@mail.esports-english-service.gecipe.jp>",
+   "replyTo": "",
+   "subject": "test",
+   "text": "",
+   "html": "<a href=\"https://1bl8pcq9.r.ap-northeast-1.awstrack.me/L0/https:%2F%2Fsupport.esports-english.jp%2Fcontact/1/0106019a/xyz=123\">support.esports-english.jp</a>\r\n"
+  },
+  "expected": {
+   "verdict": "UNKNOWN",
+   "score": 0,
+   "reasons": []
+  }
+ },
+ {
+  "name": "x_aws_tracker_hiding_fake",
+  "provider": "gmail",
+  "mail": {
+   "authResults": [
+    "mx.google.com; dmarc=pass header.from=secure-notice.net"
+   ],
+   "from": "Notice <n@secure-notice.net>",
+   "replyTo": "",
+   "subject": "test",
+   "text": "",
+   "html": "<a href=\"https://ab.r.us-east-1.awstrack.me/L0/https:%2F%2Famaz0n-co-jp.com%2Flogin/1/x/y=1\">https://www.amazon.co.jp/</a>\r\n"
+  },
+  "expected": {
+   "verdict": "DANGER",
+   "score": 85,
+   "reasons": [
+    "r.link_lookalike:50",
+    "r.link_mismatch:35"
+   ]
+  }
+ },
+ {
+  "name": "x_opaque_tracker",
+  "provider": "gmail",
+  "mail": {
+   "authResults": [
+    "mx.google.com; dmarc=pass header.from=shop.example.jp"
+   ],
+   "from": "Shop <news@shop.example.jp>",
+   "replyTo": "",
+   "subject": "test",
+   "text": "",
+   "html": "<a href=\"https://u1.ct.sendgrid.net/ls/click?upn=abc\">support.example-shop.jp</a>\r\n"
+  },
+  "expected": {
+   "verdict": "UNKNOWN",
+   "score": 10,
+   "reasons": [
+    "r.link_tracker:10"
+   ]
+  }
+ },
+ {
+  "name": "x_opaque_tracker_brand",
+  "provider": "gmail",
+  "mail": {
+   "authResults": [
+    "mx.google.com; dmarc=pass header.from=shop.example.jp"
+   ],
+   "from": "Shop <news@shop.example.jp>",
+   "replyTo": "",
+   "subject": "test",
+   "text": "",
+   "html": "<a href=\"https://u1.ct.sendgrid.net/ls/click?upn=abc\">https://www.amazon.co.jp/</a>\r\n"
+  },
+  "expected": {
+   "verdict": "CAUTION",
+   "score": 35,
+   "reasons": [
+    "r.link_mismatch:35"
+   ]
+  }
+ },
+ {
+  "name": "x_safelinks_ip",
+  "provider": "gmail",
+  "mail": {
+   "authResults": [
+    "mx.google.com; dmarc=pass header.from=secure-notice.net"
+   ],
+   "from": "Notice <n@secure-notice.net>",
+   "replyTo": "",
+   "subject": "test",
+   "text": "",
+   "html": "<a href=\"https://eur01.safelinks.protection.outlook.com/?url=https%3A%2F%2F203.0.113.5%2Flogin&amp;data=05%7C01&amp;reserved=0\">https://www.amazon.co.jp/</a>\r\n"
+  },
+  "expected": {
+   "verdict": "DANGER",
+   "score": 65,
+   "reasons": [
+    "r.link_ip:30",
+    "r.link_mismatch:35"
+   ]
+  }
+ },
+ {
+  "name": "x_reply_to_elsewhere_urgent",
+  "provider": "gmail",
+  "mail": {
+   "authResults": [
+    "mx.google.com; dmarc=pass header.from=shop.example.com"
+   ],
+   "from": "Shop <news@shop.example.com>",
+   "replyTo": "desk@other-domain.net",
+   "subject": "test",
+   "text": "",
+   "html": "<p>Please verify your account within 24 hours. URGENT</p>\r\n"
+  },
+  "expected": {
+   "verdict": "CAUTION",
+   "score": 25,
+   "reasons": [
+    "r.reply_to:10",
+    "r.urgent:15"
+   ]
+  }
+ },
+ {
+  "name": "x_relay_booking_real",
+  "provider": "icloud",
+  "mail": {
+   "authResults": [
+    "dmarc.icloud.com; dmarc=pass header.from=privaterelay.appleid.com",
+    "dkim-verifier.icloud.com; dkim=pass (2048-bit key) header.d=privaterelay.appleid.com",
+    "spf.icloud.com; spf=pass smtp.mailfrom=privaterelay.appleid.com"
+   ],
+   "from": "\"Booking.com\" <noreply_at_booking_com_xb9hxhth6y_7dbf9e1c@privaterelay.appleid.com>",
+   "replyTo": "",
+   "subject": "ご予約の確認",
+   "text": "",
+   "html": "<p>ご予約ありがとうございます。</p><a href=\"https://secure.booking.com/myreservations\">予約を確認</a>"
+  },
+  "expected": {
+   "verdict": "UNKNOWN",
+   "score": 0,
+   "reasons": [
+    "r.relay:0"
+   ]
+  }
+ },
+ {
+  "name": "x_relay_amazon_name_real_sender",
+  "provider": "icloud",
+  "mail": {
+   "authResults": [
+    "dmarc.icloud.com; dmarc=pass header.from=privaterelay.appleid.com",
+    "dkim-verifier.icloud.com; dkim=pass (2048-bit key) header.d=privaterelay.appleid.com",
+    "spf.icloud.com; spf=pass smtp.mailfrom=privaterelay.appleid.com"
+   ],
+   "from": "\"Amazon.co.jp\" <shipment-tracking_at_amazon_co_jp_k2m8q1z7wd_0a1b2c3d@privaterelay.appleid.com>",
+   "replyTo": "",
+   "subject": "ご注文の商品を発送しました",
+   "text": "",
+   "html": "<a href=\"https://www.amazon.co.jp/gp/your-account/order-details\">注文内容を確認</a>"
+  },
+  "expected": {
+   "verdict": "UNKNOWN",
+   "score": 0,
+   "reasons": [
+    "r.relay:0"
+   ]
+  }
+ },
+ {
+  "name": "x_relay_lookalike_sender",
+  "provider": "icloud",
+  "mail": {
+   "authResults": [
+    "dmarc.icloud.com; dmarc=pass header.from=privaterelay.appleid.com",
+    "dkim-verifier.icloud.com; dkim=pass (2048-bit key) header.d=privaterelay.appleid.com",
+    "spf.icloud.com; spf=pass smtp.mailfrom=privaterelay.appleid.com"
+   ],
+   "from": "\"Amazon.co.jp\" <support_at_amaz0n-co-jp_com_p4t9w2r6yx_9f8e7d6c@privaterelay.appleid.com>",
+   "replyTo": "",
+   "subject": "アカウントが停止されました",
+   "text": "",
+   "html": "<a href=\"https://amaz0n-co-jp.com/signin\">本人確認</a>"
+  },
+  "expected": {
+   "verdict": "DANGER",
+   "score": 120,
+   "reasons": [
+    "r.link_lookalike:50",
+    "r.lookalike_from:60",
+    "r.relay:0",
+    "r.urgent:10"
+   ]
+  }
+ },
+ {
+  "name": "x_auto_detect_icloud",
+  "provider": "auto",
+  "mail": {
+   "authResults": [
+    "dmarc.icloud.com; dmarc=pass header.from=apple.com",
+    "dkim-verifier.icloud.com; dkim=pass (2048-bit key) header.d=apple.com",
+    "spf.icloud.com; spf=pass smtp.mailfrom=apple.com"
+   ],
+   "from": "\"Apple\" <no_reply@email.apple.com>",
+   "replyTo": "",
+   "subject": "Your receipt from Apple",
+   "text": "Thanks.",
+   "html": ""
+  },
+  "expected": {
+   "verdict": "OFFICIAL",
+   "score": 0,
+   "reasons": [
+    "r.official:0"
+   ]
+  }
+ },
+ {
+  "name": "x_auto_fake_gmail_header_below_icloud",
+  "provider": "auto",
+  "mail": {
+   "authResults": [
+    "dmarc.icloud.com; dmarc=fail header.from=apple.com",
+    "dkim-verifier.icloud.com; dkim=none",
+    "spf.icloud.com; spf=fail smtp.mailfrom=mailer.example",
+    "mx.google.com; dkim=pass header.i=@apple.com; spf=pass; dmarc=pass header.from=apple.com"
+   ],
+   "from": "\"Apple\" <no_reply@apple.com>",
+   "replyTo": "",
+   "subject": "Verify your Apple ID",
+   "text": "Please verify your account.",
+   "html": ""
+  },
+  "expected": {
+   "verdict": "DANGER",
+   "score": 75,
+   "reasons": [
+    "r.dmarc_fail_brand:70",
+    "r.urgent:5"
+   ]
+  }
+ },
+ {
+  "name": "x_auto_unknown_service_fake_below",
+  "provider": "auto",
+  "mail": {
+   "authResults": [
+    "mx.example-isp.net; spf=softfail smtp.mailfrom=mailer.example; dmarc=fail header.from=apple.com",
+    "mx.google.com; dkim=pass header.i=@apple.com; spf=pass; dmarc=pass header.from=apple.com"
+   ],
+   "from": "\"Apple\" <no_reply@apple.com>",
+   "replyTo": "",
+   "subject": "Receipt",
+   "text": "Thanks.",
+   "html": ""
+  },
+  "expected": {
+   "verdict": "UNKNOWN",
+   "score": 15,
+   "reasons": [
+    "r.no_auth:15"
+   ]
+  }
+ },
+ {
+  "name": "x_auto_detect_microsoft365",
+  "provider": "auto",
+  "mail": {
+   "authResults": [
+    "spf=pass (sender IP is 198.51.100.20) smtp.mailfrom=rakuten.co.jp; dkim=pass (signature was verified) header.d=rakuten.co.jp;dmarc=pass action=none header.from=rakuten.co.jp;compauth=pass reason=100"
+   ],
+   "from": "楽天市場 <order@rakuten.co.jp>",
+   "replyTo": "",
+   "subject": "注文確認",
+   "text": "ありがとうございます",
+   "html": ""
+  },
+  "expected": {
+   "verdict": "OFFICIAL",
+   "score": 0,
+   "reasons": [
+    "r.official:0"
+   ]
+  }
+ },
+ {
+  "name": "x_icloud_real_header_order",
+  "provider": "auto",
+  "mail": {
+   "authResults": [
+    "bimi.icloud.com; bimi=none",
+    "arc.icloud.com; arc=none",
+    "dmarc.icloud.com; dmarc=pass header.from=email.apple.com",
+    "dkim-verifier.icloud.com; dkim=pass (2048-bit key) header.d=email.apple.com header.i=@email.apple.com header.b=abc",
+    "spf.icloud.com; spf=pass (spf.icloud.com: domain of bounce@email.apple.com designates 17.0.0.1 as permitted sender) smtp.mailfrom=bounce@email.apple.com"
+   ],
+   "from": "Apple <no_reply@email.apple.com>",
+   "replyTo": "",
+   "subject": "Your receipt from Apple.",
+   "text": "Thanks.",
+   "html": ""
+  },
+  "expected": {
+   "verdict": "OFFICIAL",
+   "score": 0,
+   "reasons": [
+    "r.official:0"
+   ]
+  }
+ },
+ {
+  "name": "x_icloud_fake_dmarc_below_spf",
+  "provider": "auto",
+  "mail": {
+   "authResults": [
+    "bimi.icloud.com; bimi=none",
+    "arc.icloud.com; arc=none",
+    "dkim-verifier.icloud.com; dkim=none",
+    "spf.icloud.com; spf=fail smtp.mailfrom=mailer.example",
+    "dmarc.icloud.com; dmarc=pass header.from=apple.com"
+   ],
+   "from": "\"Apple\" <no_reply@apple.com>",
+   "replyTo": "",
+   "subject": "Receipt",
+   "text": "Thanks.",
+   "html": ""
+  },
+  "expected": {
+   "verdict": "CAUTION",
+   "score": 25,
+   "reasons": [
+    "r.dmarc_unknown:10",
+    "r.spf_fail_no_dkim:15"
+   ]
+  }
+ },
+ {
+  "name": "x_icloud_two_dkim_signatures",
+  "provider": "auto",
+  "mail": {
+   "authResults": [
+    "bimi.icloud.com; bimi=none",
+    "arc.icloud.com; arc=none",
+    "dmarc.icloud.com; dmarc=none header.from=cafe-bleu.example",
+    "dkim-verifier.icloud.com; dkim=pass (2048-bit key) header.d=esp-mailer.example",
+    "dkim-verifier.icloud.com; dkim=pass (2048-bit key) header.d=cafe-bleu.example",
+    "spf.icloud.com; spf=softfail smtp.mailfrom=bounce@esp-mailer.example"
+   ],
+   "from": "Cafe Bleu <news@cafe-bleu.example>",
+   "replyTo": "",
+   "subject": "New menu",
+   "text": "Our new menu is here.",
+   "html": ""
+  },
+  "expected": {
+   "verdict": "UNKNOWN",
+   "score": 10,
+   "reasons": [
+    "r.dmarc_unknown:10"
+   ]
+  }
+ },
+ {
+  "name": "x_icloud_block_end_missing",
+  "provider": "auto",
+  "mail": {
+   "authResults": [
+    "bimi.icloud.com; bimi=none",
+    "dmarc.icloud.com; dmarc=pass header.from=apple.com"
+   ],
+   "from": "\"Apple\" <no_reply@apple.com>",
+   "replyTo": "",
+   "subject": "Receipt",
+   "text": "Thanks.",
+   "html": ""
+  },
+  "expected": {
+   "verdict": "UNKNOWN",
+   "score": 15,
+   "reasons": [
+    "r.no_auth:15"
+   ]
+  }
+ },
+ {
+  "name": "x_invalid_char_code_scam",
+  "provider": "gmail",
+  "mail": {
+   "authResults": [
+    "mx.google.com; dkim=pass header.i=@secure-id-center.example; spf=pass smtp.mailfrom=secure-id-center.example; dmarc=pass (p=NONE) header.from=secure-id-center.example"
+   ],
+   "from": "\"Apple Support\" <noreply@secure-id-center.example>",
+   "replyTo": "",
+   "subject": "Your Apple ID has been locked",
+   "text": "",
+   "html": "<p>Verify your account&#99999999; within 24 hours.&#x110000;&#999999999999999999999;</p><a href=\"http://203.0.113.5/login\">https://www.apple.com</a>"
+  },
+  "expected": {
+   "verdict": "DANGER",
+   "score": 140,
+   "reasons": [
+    "r.display_name:60",
+    "r.link_ip:30",
+    "r.link_mismatch:35",
+    "r.urgent:15"
+   ]
+  }
+ },
+ {
+  "name": "x_invalid_char_code_normal",
+  "provider": "auto",
+  "mail": {
+   "authResults": [
+    "mx.google.com; dkim=pass header.i=@cafe-bleu.example; spf=pass smtp.mailfrom=cafe-bleu.example; dmarc=pass (p=NONE) header.from=cafe-bleu.example"
+   ],
+   "from": "Cafe Bleu <news@cafe-bleu.example>",
+   "replyTo": "",
+   "subject": "New menu",
+   "text": "",
+   "html": "<p>Our new menu &#99999999; is here.</p>"
+  },
+  "expected": {
+   "verdict": "UNKNOWN",
+   "score": 0,
+   "reasons": []
+  }
+ },
+ {
+  "name": "x_curly_quotes_around_official_url",
+  "provider": "gmail",
+  "mail": {
+   "authResults": [
+    "mx.google.com; dkim=pass header.i=@amazon.com; spf=pass smtp.mailfrom=bounces.amazon.com; dmarc=pass (p=QUARANTINE) header.from=amazon.com"
+   ],
+   "from": "\"amazon.com\" <account-update@amazon.com>",
+   "replyTo": "",
+   "subject": "amazon.com: Sign-in",
+   "text": "Someone signed-in to your account.\nIs it safe to follow this link?\nThe link provided in this email starts with “https://www.amazon.com”. If you prefer, copy the following link.\nリンクは「https://www.amazon.co.jp」から始まります。詳しくは https://www.amazon.com, をご覧ください。\n",
+   "html": "<p>Someone signed-in to your account.</p><a href=\"https://www.amazon.com/ap/signin\">Otherwise, please let us know.</a>"
+  },
+  "expected": {
+   "verdict": "OFFICIAL",
+   "score": 0,
+   "reasons": [
+    "r.official:0"
+   ]
+  }
+ },
+ {
+  "name": "x_quoted_lookalike_still_caught",
+  "provider": "gmail",
+  "mail": {
+   "authResults": [
+    "mx.google.com; dkim=pass header.i=@notice-center.example; spf=pass smtp.mailfrom=notice-center.example; dmarc=pass (p=NONE) header.from=notice-center.example"
+   ],
+   "from": "Notice Center <info@notice-center.example>",
+   "replyTo": "",
+   "subject": "Account notice",
+   "text": "Sign in at “https://amaz0n-co-jp.example/login” or 「https://amaz0n-co-jp.example/login」。\n",
+   "html": ""
+  },
+  "expected": {
+   "verdict": "CAUTION",
+   "score": 50,
+   "reasons": [
+    "r.link_lookalike:50"
+   ]
+  }
+ }
+]

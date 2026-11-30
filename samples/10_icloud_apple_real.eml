@@ -1,0 +1,30 @@
+Authentication-Results:
+ dmarc.icloud.com; dmarc=pass header.from=email.apple.com
+Authentication-Results: dkim-verifier.icloud.com; dkim=pass (2048-bit key)
+ header.d=email.apple.com header.i=@email.apple.com
+Authentication-Results: spf.icloud.com; spf=pass (spf.icloud.com: domain of
+ bounce@email.apple.com designates 17.0.0.1 as permitted sender)
+ smtp.mailfrom=bounce@email.apple.com
+Received: from sender.example by inbound.example
+From: Apple <no_reply@email.apple.com>
+To: you@example.com
+Subject: Your receipt from Apple.
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="===============5988364254929519094=="
+
+--===============5988364254929519094==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+HTML mail
+
+--===============5988364254929519094==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<p>Thank you for your purchase.</p><a href=3D"https://reportaproblem.apple.co=
+m/">Report a problem</a>
+
+--===============5988364254929519094==--

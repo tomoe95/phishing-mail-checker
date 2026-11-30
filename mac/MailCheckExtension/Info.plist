@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>NSExtension</key>
+	<dict>
+		<key>NSExtensionAttributes</key>
+		<dict>
+			<key>MEExtensionCapabilities</key>
+			<array>
+				<string>MEMessageActionHandler</string>
+				<string>MEMessageSecurityHandler</string>
+			</array>
+		</dict>
+		<key>NSExtensionPointIdentifier</key>
+		<string>com.apple.email.extension</string>
+		<key>NSExtensionPrincipalClass</key>
+		<string>$(PRODUCT_MODULE_NAME).MailExtension</string>
+	</dict>
+	<key>NSHumanReadableDescription</key>
+	<string>Marks likely phishing mail red and suspicious mail yellow. / 偽物の可能性が高いメールを赤、要注意を黄色で表示します。</string>
+</dict>
+</plist>

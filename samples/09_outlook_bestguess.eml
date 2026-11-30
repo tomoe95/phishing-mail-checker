@@ -1,0 +1,27 @@
+Authentication-Results: spf=pass (sender IP is 198.51.100.7)
+ smtp.mailfrom=riverside-gym.example.com; dkim=none (message not signed)
+ header.d=none;dmarc=bestguesspass action=none
+ header.from=riverside-gym.example.com;compauth=pass reason=109
+Received: from sender.example by inbound.example
+From: Local Gym <info@riverside-gym.example.com>
+To: you@example.com
+Subject: Your membership card is ready
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="===============5650159397830378937=="
+
+--===============5650159397830378937==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+HTML mail
+
+--===============5650159397830378937==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<p>Pick up your card at the front desk.</p><a href=3D"https://riverside-gym.e=
+xample.com/">Website</a>
+
+--===============5650159397830378937==--

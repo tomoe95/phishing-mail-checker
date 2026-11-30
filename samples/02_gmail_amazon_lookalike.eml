@@ -1,0 +1,29 @@
+Authentication-Results: mx.google.com; dkim=pass header.i=@amaz0n-co-jp.com;
+ spf=pass smtp.mailfrom=amaz0n-co-jp.com; dmarc=pass (p=NONE)
+ header.from=amaz0n-co-jp.com
+Received: from sender.example by inbound.example
+From: "Amazon.co.jp" <support@amaz0n-co-jp.com>
+To: you@example.com
+Subject: =?utf-8?b?44CQ6YeN6KaB44CR44Ki44Kr44Km44Oz44OI44GM5YGc5q2i44GV44KM?=
+ =?utf-8?b?44G+44GX44Gf?=
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="===============3148612165439007733=="
+
+--===============3148612165439007733==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+HTML mail
+
+--===============3148612165439007733==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: base64
+MIME-Version: 1.0
+
+PHA+55Ww5bi444Gq44Ot44Kw44Kk44Oz44KS5qSc55+l44GX44Gf44Gf44KB44CB44Ki44Kr44Km
+44Oz44OI44GM5YGc5q2i44GV44KM44G+44GX44Gf44CCMjTmmYLplpPku6XlhoXjgavmnKzkurrn
+orroqo3jgpLooYzjgaPjgabjgY/jgaDjgZXjgYTjgII8L3A+PGEgaHJlZj0iaHR0cHM6Ly9hbWF6
+MG4tY28tanAuY29tL3NpZ25pbiI+5pys5Lq656K66KqN44Gv44GT44Gh44KJPC9hPgo=
+
+--===============3148612165439007733==--

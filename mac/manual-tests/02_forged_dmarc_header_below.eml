@@ -1,0 +1,22 @@
+Return-path: <bounce@mailer.example>
+Original-recipient: rfc822;you@icloud.com
+Received: from p00-icloudmta-asmtp-us-west-1a-60-percent-1 by p00-icloudmta-asmtp; Sun, 29 Nov 2026 10:00:00 +0000
+X-Apple-UUID: 00000000-0000-0000-0000-000000000000
+Received: from mx.example by mx01.mail.icloud.com
+X-ICL-Score: 3.0
+Authentication-Results: bimi.icloud.com; bimi=none
+X-ARC-Info: policy=fail; arc=none
+Authentication-Results: arc.icloud.com; arc=none
+Authentication-Results: dkim-verifier.icloud.com;
+ dkim=none (2048-bit key) header.d=mailer.example header.i=@mailer.example header.b=AbCdEf12
+Received-SPF: fail (spf.icloud.com: domain of bounce@mailer.example)
+Authentication-Results: spf.icloud.com; spf=fail (spf.icloud.com: domain of bounce@mailer.example
+ designates 192.0.2.10 as permitted sender) smtp.mailfrom=bounce@mailer.example
+Received: from attacker.example by mailer.example
+Authentication-Results: dmarc.icloud.com; dmarc=pass header.from=apple.com
+From: "Apple" <no_reply@apple.com>
+To: you@icloud.com
+Subject: Receipt
+Content-Type: text/plain; charset=utf-8
+
+Thanks for your purchase.

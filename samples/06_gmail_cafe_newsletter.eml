@@ -1,0 +1,28 @@
+Authentication-Results: mx.google.com; dkim=pass
+ header.i=@cafe-mimosa.example.jp; spf=pass
+ smtp.mailfrom=cafe-mimosa.example.jp; dmarc=pass (p=NONE)
+ header.from=cafe-mimosa.example.jp
+Received: from sender.example by inbound.example
+From: =?utf-8?b?44Kr44OV44Kn44O744Of44Oi44K2?= <news@cafe-mimosa.example.jp>
+To: you@example.com
+Subject: =?utf-8?b?MTLmnIjjga7mlrDjg6Hjg4vjg6Xjg7zjga7jgYrnn6XjgonjgZs=?=
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="===============3196575080480935841=="
+
+--===============3196575080480935841==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+HTML mail
+
+--===============3196575080480935841==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: base64
+MIME-Version: 1.0
+
+PHA+5Yas6ZmQ5a6a44Gu44Ob44OD44OI44OB44On44Kz44Os44O844OI44GM55m75aC044GX44G+
+44GZ44CCPC9wPjxhIGhyZWY9Imh0dHBzOi8vY2FmZS1taW1vc2EuZXhhbXBsZS5qcC9tZW51Ij7j
+g6Hjg4vjg6Xjg7zjgpLopovjgos8L2E+Cg==
+
+--===============3196575080480935841==--
