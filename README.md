@@ -83,3 +83,7 @@ copy the app to Applications → **Mail → Settings → Extensions →** tick i
 **Gmail add-on**: create an Apps Script project, copy `addon/.clasp.json.example` to `addon/.clasp.json` with your script ID,
 then `cd addon && clasp push` (only `Engine.js`, `Data.js`, `Code.js`, `appsscript.json` are uploaded) and install it as a
 test deployment.
+
+## License
+
+[MIT](LICENSE) © 2026 tomoe95. The name "Checker-chan" is not covered by the licence.

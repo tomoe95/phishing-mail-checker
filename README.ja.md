@@ -43,3 +43,7 @@ cd mac && xcodebuild -project MailCheck.xcodeproj -scheme MailCheck -derivedData
 
 **Gmail アドオン**：Apps Script プロジェクトを作り、`addon/.clasp.json.example` を `addon/.clasp.json` にコピーしてスクリプト ID を入れ、
 `cd addon && clasp push` → テストデプロイとしてインストール。
+
+## ライセンス
+
+[MIT](LICENSE) © 2026 tomoe95。「Checker-chan」という名前はライセンスの対象外です。
