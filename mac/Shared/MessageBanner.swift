@@ -11,7 +11,7 @@ import Foundation
 /// Banner + panel content. Mail stores it as the banner's context and hands it back when the panel opens.
 public struct BannerContent: Codable, Equatable {
     public let verdict: String       // "DANGER" | "CAUTION" | "OFFICIAL"
-    public let title: String         // banner line, e.g. "🔴 mailcheck: Likely fake · Score 130"
+    public let title: String         // banner line, e.g. "🔴 Checker-chan: Likely fake · Score 130"
     public let buttonTitle: String   // "Why" / "判定の理由"
     public let headline: String      // "🔴 Likely fake"
     public let advice: String
@@ -24,7 +24,7 @@ public struct BannerContent: Codable, Equatable {
 }
 
 public enum MessageBanner {
-    public static let productName = "mailcheck"
+    public static let productName = "Checker-chan"
 
     /// 暗号化・署名されたメールか（一番外側の Content-Type で判断）/ encrypted or signed at the top level?
     public static func isCryptographic(_ data: Data) -> Bool {

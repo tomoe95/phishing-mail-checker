@@ -56,7 +56,7 @@ private struct ReasonsView: View {
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                 }
-                Text("mailcheck").font(.footnote).foregroundStyle(.secondary)
+                Text("Checker-chan").font(.footnote).foregroundStyle(.secondary)
             }
             .padding(16)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)

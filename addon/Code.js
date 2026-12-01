@@ -1,9 +1,9 @@
 /**
- * mailcheck — Gmail add-on UI
+ * Checker-chan — Gmail add-on UI
  * メールを開くと、右側（スマホではメールの下）のパネルに判定結果を表示します。
  * When an email is opened, shows the verdict in the side panel (below the email on mobile).
  */
-var APP_NAME = 'mailcheck';   // 製品名 / product name (also in appsscript.json addOns.common.name)
+var APP_NAME = 'Checker-chan';   // 製品名 / product name (also in appsscript.json addOns.common.name)
 var VERDICT_COLOR = { DANGER: '#d93025', CAUTION: '#b06000', OFFICIAL: '#137333', UNKNOWN: '#5f6368' };
 var VERDICT_ICON = { DANGER: '🔴', CAUTION: '🟡', OFFICIAL: '✅', UNKNOWN: '⚪' };
 

@@ -7,13 +7,13 @@ import UniformTypeIdentifiers
 enum L10n {
     static let lang = MailCheckEngine.preferredLanguage
     private static let table: [String: (ja: String, en: String)] = [
-        "title": ("mailcheck", "mailcheck"),
+        "title": ("Checker-chan", "Checker-chan"),
         "intro": ("新しく届いたメールを判定し、偽物の可能性が高いメールを赤、要注意のメールを黄色で表示します（旗も付けます）。",
-                  "mailcheck checks every new Inbox message in Mail. Likely fakes turn red, suspicious mail turns yellow, and both get a flag."),
+                  "Checker-chan checks every new Inbox message in Mail. Likely fakes turn red, suspicious mail turns yellow, and both get a flag."),
         "howto": ("有効にする方法", "How to turn it on"),
         "step1": ("1. メール App を開く", "1. Open the Mail app"),
         "step2": ("2. メール → 設定… → 機能拡張", "2. Mail → Settings… → Extensions"),
-        "step3": ("3. 「mailcheck」にチェックを入れる", "3. Tick “mailcheck”"),
+        "step3": ("3. 「Checker-chan」にチェックを入れる", "3. Tick “Checker-chan”"),
         "note": ("判定はすべてこの Mac の中で行われ、メールの内容が外部に送られることはありません。受信トレイの新着メールだけが対象です。",
                  "Everything runs on this Mac — no mail content leaves it. Only new messages arriving in the Inbox are checked."),
         "openMail": ("メールを開く", "Open Mail"),

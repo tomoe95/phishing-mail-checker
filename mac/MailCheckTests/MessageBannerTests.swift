@@ -26,12 +26,12 @@ final class MessageBannerTests: XCTestCase {
         """)
         let en = try XCTUnwrap(try MessageBanner.make(for: raw, engine: engine, lang: "en"))
         XCTAssertEqual(en.verdict, "DANGER")
-        XCTAssertEqual(en.title, "🔴 mailcheck: Likely fake · Score 130")
+        XCTAssertEqual(en.title, "🔴 Checker-chan: Likely fake · Score 130")
         XCTAssertEqual(en.buttonTitle, "Why")
         XCTAssertEqual(en.reasons.count, 4)
         XCTAssertTrue(en.reasons.contains { $0.hasPrefix("+50") && $0.contains("amaz0n-co-jp.example") }, "\(en.reasons)")
         let ja = try XCTUnwrap(try MessageBanner.make(for: raw, engine: engine, lang: "ja"))
-        XCTAssertEqual(ja.title, "🔴 mailcheck: 偽物の可能性が高い · スコア 130")
+        XCTAssertEqual(ja.title, "🔴 Checker-chan: 偽物の可能性が高い · スコア 130")
         XCTAssertEqual(ja.buttonTitle, "判定の理由")
         XCTAssertFalse(ja.reasons.joined().contains("{"), "untranslated placeholder")
     }
@@ -48,7 +48,7 @@ final class MessageBannerTests: XCTestCase {
         """)
         let b = try XCTUnwrap(try MessageBanner.make(for: raw, engine: engine, lang: "en"))
         XCTAssertEqual(b.verdict, "CAUTION")
-        XCTAssertEqual(b.title, "🟡 mailcheck: Caution · Score 35")
+        XCTAssertEqual(b.title, "🟡 Checker-chan: Caution · Score 35")
     }
 
     /// verified official mail -> green ✅ banner (no score), the reason says why
@@ -64,10 +64,10 @@ final class MessageBannerTests: XCTestCase {
         """)
         let en = try XCTUnwrap(try MessageBanner.make(for: raw, engine: engine, lang: "en"))
         XCTAssertEqual(en.verdict, "OFFICIAL")
-        XCTAssertEqual(en.title, "✅ mailcheck: Verified official")
+        XCTAssertEqual(en.title, "✅ Checker-chan: Verified official")
         XCTAssertEqual(en.reasons, ["✓  Passed DMARC and sent from Amazon's official domain (amazon.co.jp)"])
         let ja = try XCTUnwrap(try MessageBanner.make(for: raw, engine: engine, lang: "ja"))
-        XCTAssertEqual(ja.title, "✅ mailcheck: 公式確認済み")
+        XCTAssertEqual(ja.title, "✅ Checker-chan: 公式確認済み")
     }
 
     /// normal mail gets no banner

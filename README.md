@@ -1,8 +1,8 @@
-# mailcheck — is this email genuine?
+# Checker-chan — is this email genuine?
 
 [日本語](README.ja.md)
 
-**mailcheck** helps people spot phishing emails. It reads the same signals a security engineer would look at —
+**Checker-chan**（チェッカーちゃん）helps people spot phishing emails. It checks common warning signs of phishing —
 the receiving server's authentication results, look-alike domains, deceptive links, pressure wording — and shows a
 clear verdict with the reasons: **✅ verified official · ⚪ normal · 🟡 caution · 🔴 likely fake**.
 
@@ -14,7 +14,7 @@ It runs in two places, from **one shared rule engine**:
 | Runs on | Google Apps Script, inside the user's own Google account | the user's Mac (sandboxed, no network access) |
 | Languages | Japanese + English | Japanese + English |
 
-> Status: personal project, pre-release. "mailcheck" is a working title.
+> Status: personal project, pre-release. Website: https://tomoe95.github.io/ · Contact: checkerchan2027@gmail.com
 
 ## How it decides
 

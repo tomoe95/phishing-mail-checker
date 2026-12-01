@@ -259,12 +259,12 @@ var MAILCHECK_MESSAGES = {
     "en": "Link goes through a tracking service ({tracker}), so the real destination is hidden (shown: {shown})"
   },
   "r.urgent": {
-    "ja": "焦らせる文言: {words}",
-    "en": "Pressure / urgency wording: {words}"
+    "ja": "メール内の焦らせる文言: {words}",
+    "en": "Pressure / urgency wording found in the email: {words}"
   },
   "html.title": {
-    "ja": "mailcheck 受信トレイ",
-    "en": "mailcheck inbox"
+    "ja": "Checker-chan 受信トレイ",
+    "en": "Checker-chan inbox"
   },
   "html.hint": {
     "ja": "行をクリックすると判定理由",
@@ -316,7 +316,7 @@ var MAILCHECK_MESSAGES = {
   },
   "addon.home": {
     "ja": "メールを開くと、このパネルで本物かどうかを判定します。",
-    "en": "Open an email and mailcheck will check here whether it's genuine."
+    "en": "Open an email and Checker-chan will check here whether it's genuine."
   },
   "addon.self_title": {
     "ja": "✉️ あなたが送ったメール",

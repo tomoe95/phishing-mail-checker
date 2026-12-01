@@ -84,7 +84,7 @@
 		DF12D74B9AC388E3FF8894B3 /* ReasonsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ReasonsViewController.swift; path = MailCheckExtension/ReasonsViewController.swift; sourceTree = SOURCE_ROOT; };
 		4145BD70B02A96D9CA6C7606 /* SecurityHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SecurityHandler.swift; path = MailCheckExtension/SecurityHandler.swift; sourceTree = SOURCE_ROOT; };
 		1DABBA0A303EA5B47FDA4E4A /* EngineService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = EngineService.swift; path = MailCheckExtension/EngineService.swift; sourceTree = SOURCE_ROOT; };
-		F2884782F37568B630B488FE /* mailcheck.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "mailcheck.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		F2884782F37568B630B488FE /* Checker-chan.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Checker-chan.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		F36A49B3AD9567021B66A1EF /* MailCheckTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MailCheckTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		F55615A9717145F182D57779 /* MailExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = MailExtension.swift; path = MailCheckExtension/MailExtension.swift; sourceTree = SOURCE_ROOT; };
 		F8D06FB614D07E04AC1E4AF1 /* MIMEParserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = MIMEParserTests.swift; path = MailCheckTests/MIMEParserTests.swift; sourceTree = SOURCE_ROOT; };
@@ -120,7 +120,7 @@
 		2116D6AA12F4BF2842BA267B /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				F2884782F37568B630B488FE /* mailcheck.app */,
+				F2884782F37568B630B488FE /* Checker-chan.app */,
 				682ADA372426E1410E51342B /* MailCheckExtension.appex */,
 				F36A49B3AD9567021B66A1EF /* MailCheckTests.xctest */,
 			);
@@ -215,7 +215,7 @@
 			);
 			name = MailCheck;
 			productName = MailCheck;
-			productReference = F2884782F37568B630B488FE /* mailcheck.app */;
+			productReference = F2884782F37568B630B488FE /* Checker-chan.app */;
 			productType = "com.apple.product-type.application";
 		};
 		984A1D6338D49A1E20867B67 /* MailCheckTests */ = {
@@ -410,7 +410,7 @@
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = MailCheckExtension/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "mailcheck";
+				INFOPLIST_KEY_CFBundleDisplayName = "Checker-chan";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
@@ -434,7 +434,7 @@
 				DEVELOPMENT_TEAM = "";
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "mailcheck";
+				INFOPLIST_KEY_CFBundleDisplayName = "Checker-chan";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -443,7 +443,7 @@
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
 				MARKETING_VERSION = 0.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.example.mailcheck;
-				PRODUCT_NAME = "mailcheck";
+				PRODUCT_NAME = "Checker-chan";
 				SWIFT_VERSION = 5.0;
 			};
 			name = Debug;
@@ -477,7 +477,7 @@
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = MailCheckExtension/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "mailcheck";
+				INFOPLIST_KEY_CFBundleDisplayName = "Checker-chan";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
@@ -516,7 +516,7 @@
 				DEVELOPMENT_TEAM = "";
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "mailcheck";
+				INFOPLIST_KEY_CFBundleDisplayName = "Checker-chan";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -525,7 +525,7 @@
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
 				MARKETING_VERSION = 0.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.example.mailcheck;
-				PRODUCT_NAME = "mailcheck";
+				PRODUCT_NAME = "Checker-chan";
 				SWIFT_VERSION = 5.0;
 			};
 			name = Release;

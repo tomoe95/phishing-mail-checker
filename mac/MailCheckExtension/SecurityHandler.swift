@@ -4,7 +4,7 @@
 // PROTOTYPE. Uses Mail's message-security extension point (made for S/MIME-style add-ons):
 //   - decoding: we never change the message; the original data is returned unchanged with a banner,
 //     and nothing at all (nil) for normal mail, own copies and real encrypted / signed mail.
-//   - encoding (sending): mailcheck never signs or encrypts — it always answers "can't".
+//   - encoding (sending): Checker-chan never signs or encrypts — it always answers "can't".
 
 import Foundation
 import MailKit

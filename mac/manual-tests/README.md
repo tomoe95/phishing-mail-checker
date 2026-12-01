@@ -1,7 +1,7 @@
 # Manual tests for the Mac app / Mac アプリの手動テスト
 
-## A. Test emails in this folder (mailcheck app → "Check an .eml file…")
-Open **mailcheck** from Applications, click **Check an .eml file…** (「.eml ファイルを判定…」),
+## A. Test emails in this folder (Checker-chan app → "Check an .eml file…")
+Open **Checker-chan** from Applications, click **Check an .eml file…** (「.eml ファイルを判定…」),
 pick a file from `Downloads/mailcheck/mac/manual-tests`, and compare with the table.
 
 | File | Expected | What it checks |
@@ -16,7 +16,7 @@ pick a file from `Downloads/mailcheck/mac/manual-tests`, and compare with the ta
 
 ## B. Your real mail
 1. In Mail, **drag** a message from the message list onto the Desktop → it becomes an `.eml` file.
-2. Check it with the mailcheck app as above.
+2. Check it with the Checker-chan app as above.
    - Genuine mail from Apple / Amazon / Rakuten / Google / Microsoft → **✅ Verified official**.
    - Ordinary mail (friends, shops) → usually **⚪ Normal**.
    - The reasons must **never** include "No Authentication-Results header from your trusted mail server" for iCloud mail

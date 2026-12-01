@@ -4,9 +4,9 @@ Mail extension with two parts:
 - **Message actions** (`MEMessageActionHandler`): every new Inbox message — DANGER → red background + red flag ·
   CAUTION → yellow background + yellow flag · others unchanged.
 - **Banner** (`MEMessageSecurityHandler`, added 2026-11-30): when a message is **opened** (any mailbox), 🔴 / 🟡 / ✅ mail
-  gets a banner above it ("🔴 mailcheck: Likely fake · Score 130") with a **Why** button that opens a coloured panel with the
+  gets a banner above it ("🔴 Checker-chan: Likely fake · Score 130") with a **Why** button that opens a coloured panel with the
   reasons. ⚪ normal mail, own copies and real encrypted / signed mail (S/MIME, PGP) get no banner; the message itself is
-  never changed; mailcheck never signs or encrypts outgoing mail.
+  never changed; Checker-chan never signs or encrypts outgoing mail.
 
 受信トレイの新着メールを判定し、偽物の可能性が高いものを赤、要注意を黄色にします（旗も付けます）。
 メールを開くと 🔴 / 🟡 / ✅ のときはバナーが出て、「判定の理由」で理由のパネルを開けます。
