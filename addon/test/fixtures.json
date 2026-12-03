@@ -934,5 +934,106 @@
     "r.link_lookalike:50"
    ]
   }
+ },
+ {
+  "name": "x_rakuten_net_is_official",
+  "provider": "auto",
+  "mail": {
+   "authResults": [
+    "bimi.icloud.com; bimi=none",
+    "arc.icloud.com; arc=none",
+    "dmarc.icloud.com; dmarc=pass header.from=rakuten.co.jp",
+    "dkim-verifier.icloud.com; dkim=pass (2048-bit key) header.d=rakuten.co.jp",
+    "spf.icloud.com; spf=pass smtp.mailfrom=bounce@rakuten.co.jp"
+   ],
+   "from": "\"楽天会員サービス\" <info@rakuten.co.jp>",
+   "replyTo": "",
+   "subject": "[楽天] 認証コードのお知らせ",
+   "text": "",
+   "html": "<p>認証コードをお知らせします。</p><a href=\"https://corp.faq.rakuten.net/s/detail/000000000\">よくある質問</a>"
+  },
+  "expected": {
+   "verdict": "OFFICIAL",
+   "score": 0,
+   "reasons": [
+    "r.official:0"
+   ]
+  }
+ },
+ {
+  "name": "x_cuenote_tracker_shop_link",
+  "provider": "auto",
+  "mail": {
+   "authResults": [
+    "bimi.icloud.com; bimi=none",
+    "arc.icloud.com; arc=none",
+    "dmarc.icloud.com; dmarc=pass header.from=ec.shop.example.jp",
+    "dkim-verifier.icloud.com; dkim=pass (2048-bit key) header.d=ec.shop.example.jp",
+    "spf.icloud.com; spf=pass smtp.mailfrom=bounce@ec.shop.example.jp"
+   ],
+   "from": "Example Shop <info@ec.shop.example.jp>",
+   "replyTo": "",
+   "subject": "【重要】不正ログインに関する注意喚起",
+   "text": "",
+   "html": "<p>パスワードの使い回しにご注意ください。</p><a href=\"https://ab1234.cn-0001.jp/c/12345/abcdef\">exampleshop.jp</a>"
+  },
+  "expected": {
+   "verdict": "UNKNOWN",
+   "score": 10,
+   "reasons": [
+    "r.link_tracker:10"
+   ]
+  }
+ },
+ {
+  "name": "x_mailpublisher_tracker_own_domain_text",
+  "provider": "auto",
+  "mail": {
+   "authResults": [
+    "bimi.icloud.com; bimi=none",
+    "arc.icloud.com; arc=none",
+    "dmarc.icloud.com; dmarc=pass header.from=tickets.example.com",
+    "dkim-verifier.icloud.com; dkim=pass (2048-bit key) header.d=tickets.example.com",
+    "spf.icloud.com; spf=pass smtp.mailfrom=bounce@tickets.example.com"
+   ],
+   "from": "Example Tickets <news@tickets.example.com>",
+   "replyTo": "",
+   "subject": "公演情報のお知らせ",
+   "text": "",
+   "html": "<p>新しい公演が決まりました。</p><a href=\"https://ex.mpse.jp/abc/c?x=1\">tickets.example.com</a>"
+  },
+  "expected": {
+   "verdict": "UNKNOWN",
+   "score": 10,
+   "reasons": [
+    "r.link_tracker:10"
+   ]
+  }
+ },
+ {
+  "name": "x_new_tracker_claiming_brand_still_flagged",
+  "provider": "auto",
+  "mail": {
+   "authResults": [
+    "bimi.icloud.com; bimi=none",
+    "arc.icloud.com; arc=none",
+    "dmarc.icloud.com; dmarc=pass header.from=promo-mailer.example",
+    "dkim-verifier.icloud.com; dkim=pass (2048-bit key) header.d=promo-mailer.example",
+    "spf.icloud.com; spf=pass smtp.mailfrom=bounce@promo-mailer.example"
+   ],
+   "from": "Account Team <info@promo-mailer.example>",
+   "replyTo": "",
+   "subject": "Verify your account within 24 hours",
+   "text": "",
+   "html": "<a href=\"https://zz9999.cn-0001.jp/c/1/x\">https://www.amazon.co.jp</a>"
+  },
+  "expected": {
+   "verdict": "CAUTION",
+   "score": 45,
+   "reasons": [
+    "r.link_mismatch:35",
+    "r.urgent:10"
+   ]
+  }
  }
 ]

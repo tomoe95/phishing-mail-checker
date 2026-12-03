@@ -43,6 +43,7 @@ var MAILCHECK_CONFIG = {
       "domains": [
         "rakuten.co.jp",
         "rakuten.com",
+        "rakuten.net",
         "rakuten-card.co.jp"
       ],
       "keywords": [
@@ -149,6 +150,12 @@ var MAILCHECK_CONFIG = {
       "type": "opaque"
     },
     "rs6.net": {
+      "type": "opaque"
+    },
+    "cn-0001.jp": {
+      "type": "opaque"
+    },
+    "mpse.jp": {
       "type": "opaque"
     }
   },
