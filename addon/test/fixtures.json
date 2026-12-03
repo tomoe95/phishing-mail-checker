@@ -1035,5 +1035,130 @@
     "r.urgent:10"
    ]
   }
+ },
+ {
+  "name": "x_gmail_plaintext_tracker_url_not_mismatch",
+  "provider": "gmail",
+  "mail": {
+   "authResults": [
+    "mx.google.com; dkim=pass header.i=@tool.example.co; spf=pass smtp.mailfrom=bounce.tool.example.co; dmarc=pass (p=REJECT) header.from=tool.example.co"
+   ],
+   "from": "Tool <noreply@sweeper.tool.example.co>",
+   "replyTo": "",
+   "subject": "1 workspace archived",
+   "text": "Your workspace was archived. Open settings <https://ab12cd.r.us-east-1.awstrack.me/L0/https:%2F%2Fapp.tool.example.com%2Fsettings/1/0100abcdef/xyz=>",
+   "html": "<p>Your workspace was archived.</p><a href=\"https://ab12cd.r.us-east-1.awstrack.me/L0/https:%2F%2Fapp.tool.example.com%2Fsettings/1/0100abcdef/xyz=\">Open settings</a>"
+  },
+  "expected": {
+   "verdict": "UNKNOWN",
+   "score": 0,
+   "reasons": []
+  }
+ },
+ {
+  "name": "x_gmail_plaintext_with_deceptive_html_link",
+  "provider": "gmail",
+  "mail": {
+   "authResults": [
+    "mx.google.com; dkim=pass header.i=@mailer.example; spf=pass smtp.mailfrom=mailer.example; dmarc=pass (p=NONE) header.from=mailer.example"
+   ],
+   "from": "Support <help@mailer.example>",
+   "replyTo": "",
+   "subject": "Sign in",
+   "text": "https://www.apple.com <http://203.0.113.7/login>",
+   "html": "<a href=\"http://203.0.113.7/login\">https://www.apple.com</a>"
+  },
+  "expected": {
+   "verdict": "DANGER",
+   "score": 65,
+   "reasons": [
+    "r.link_ip:30",
+    "r.link_mismatch:35"
+   ]
+  }
+ },
+ {
+  "name": "x_public_storage_phishing_page",
+  "provider": "gmail",
+  "mail": {
+   "authResults": [
+    "mx.google.com; spf=pass smtp.mailfrom=qwxyz.example; dmarc=none header.from=qwxyz.example"
+   ],
+   "from": "\"Cloud Storage\" <alert@qwxyz.example>",
+   "replyTo": "",
+   "subject": "🚨 Storage 100% Used - Free Up Space",
+   "text": "",
+   "html": "<p>Your storage is full. Act within 24 hours.</p><a href=\"https://storage.googleapis.com/abc-bucket-123/index.html#u=1\">Free up space</a>"
+  },
+  "expected": {
+   "verdict": "DANGER",
+   "score": 65,
+   "reasons": [
+    "r.dmarc_unknown:10",
+    "r.link_public_host:50",
+    "r.urgent:5"
+   ]
+  }
+ },
+ {
+  "name": "x_public_storage_pdf_not_flagged",
+  "provider": "gmail",
+  "mail": {
+   "authResults": [
+    "mx.google.com; spf=pass smtp.mailfrom=club.example; dmarc=pass header.from=club.example"
+   ],
+   "from": "Tennis Club <news@club.example>",
+   "replyTo": "",
+   "subject": "Schedule",
+   "text": "",
+   "html": "<a href=\"https://club-files.s3.eu-central-1.amazonaws.com/schedule-2027.pdf\">Schedule (PDF)</a>"
+  },
+  "expected": {
+   "verdict": "UNKNOWN",
+   "score": 0,
+   "reasons": []
+  }
+ },
+ {
+  "name": "x_public_storage_s3_page_not_lookalike",
+  "provider": "gmail",
+  "mail": {
+   "authResults": [
+    "mx.google.com; spf=pass smtp.mailfrom=promo.example; dmarc=pass header.from=promo.example"
+   ],
+   "from": "Promo <info@promo.example>",
+   "replyTo": "",
+   "subject": "Your parcel",
+   "text": "",
+   "html": "<a href=\"https://bucket-77.s3.us-east-1.amazonaws.com/track/\">Track parcel</a>"
+  },
+  "expected": {
+   "verdict": "CAUTION",
+   "score": 50,
+   "reasons": [
+    "r.link_public_host:50"
+   ]
+  }
+ },
+ {
+  "name": "x_public_storage_from_official_sender",
+  "provider": "gmail",
+  "mail": {
+   "authResults": [
+    "mx.google.com; dkim=pass header.i=@google.com; spf=pass smtp.mailfrom=google.com; dmarc=pass (p=REJECT) header.from=google.com"
+   ],
+   "from": "Google <no-reply@google.com>",
+   "replyTo": "",
+   "subject": "Your export is ready",
+   "text": "",
+   "html": "<a href=\"https://storage.googleapis.com/takeout-export/download\">Download</a>"
+  },
+  "expected": {
+   "verdict": "OFFICIAL",
+   "score": 0,
+   "reasons": [
+    "r.official:0"
+   ]
+  }
  }
 ]

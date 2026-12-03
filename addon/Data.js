@@ -159,6 +159,19 @@ var MAILCHECK_CONFIG = {
       "type": "opaque"
     }
   },
+  "public_hosts": [
+    "storage.googleapis.com",
+    "storage.cloud.google.com",
+    "firebasestorage.googleapis.com",
+    "s3.amazonaws.com",
+    "s3.*.amazonaws.com",
+    "s3-*.amazonaws.com",
+    "blob.core.windows.net",
+    "web.core.windows.net",
+    "r2.dev",
+    "ipfs.io",
+    "dweb.link"
+  ],
   "relay_domains": [
     "privaterelay.appleid.com"
   ]
@@ -260,6 +273,10 @@ var MAILCHECK_MESSAGES = {
   "r.relay": {
     "ja": "Apple の中継アドレス経由。本当の差出人: {original}",
     "en": "Sent through Apple's relay address. Real sender: {original}"
+  },
+  "r.link_public_host": {
+    "ja": "リンク先が {host}（誰でもページを置ける公開ストレージ。偽のログイン画面によく使われる）",
+    "en": "Link opens a page on {host}, public storage where anyone can host pages (often used for fake login pages)"
   },
   "r.link_tracker": {
     "ja": "リンクが計測サービス（{tracker}）経由で、本当の行き先が見えない（表示: {shown}）",

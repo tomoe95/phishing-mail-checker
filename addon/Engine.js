@@ -325,6 +325,28 @@ var MailCheck = (function () {
   var HOST_RE = new RegExp('^[a-z][a-z0-9+.\\-]*:\\/\\/(?:[^\\/?#@]*@)?(\\[[^\\]]+\\]|[^\\/?#:,;!' + URL_END + ']+)', 'i');
 
   /** [表示テキスト, 実際のリンク先] / [visible text, real target] */
+  /**
+   * 誰でもページを置ける公開ストレージか（* は1ラベル分）/ public storage where anyone can host a page? (* = one label)
+   *   storage.googleapis.com, s3.*.amazonaws.com, blob.core.windows.net, …  — Data.js public_hosts
+   */
+  function publicHost(host, cfg) {
+    var list = cfg.public_hosts || [];
+    for (var i = 0; i < list.length; i++) {
+      var re = new RegExp('(^|\\.)' + list[i].replace(/\./g, '\\.').replace(/\*/g, '[a-z0-9-]+') + '$');
+      if (re.test(host)) return list[i];
+    }
+    return null;
+  }
+
+  /** リンク先がファイル（PDF・画像など）ではなく Web ページか / does the URL open a web page rather than a file? */
+  function isWebPage(url) {
+    var m = /^[a-z][a-z0-9+.\-]*:\/\/[^\/?#]*([^?#]*)/i.exec(url || '');
+    var last = ((m && m[1]) || '/').replace(/\/+$/, '').split('/').pop();
+    var dot = last.lastIndexOf('.');
+    if (dot < 0) return true;                                   // no file type -> page
+    return /^(s?html?|php|aspx?|jsp)$/i.test(last.slice(dot + 1));
+  }
+
   function extractLinks(text, html) {
     var links = [], m;
     var re = /<a\b([^>]*)>([\s\S]*?)<\/a>/gi;
@@ -445,19 +467,27 @@ var MailCheck = (function () {
     }
 
     // 5) リンク / links
-    var flaggedMismatch = false, flaggedIp = false, flaggedPuny = false, flaggedTracker = false;
+    var flaggedMismatch = false, flaggedIp = false, flaggedPuny = false, flaggedTracker = false, flaggedPublic = false;
     var dangerousLink = false, seen = {};
     extractLinks(mail.text, mail.html).forEach(function (pair) {
       var shown = pair[0], h = hostOf(pair[1]);
       if (!h) return;
       // 計測サービス経由なら、読めるときは本当のリンク先で判定 / judge the real destination when readable
-      var hiddenTracker = null, spec = findTracker(h, cfg);
+      var hiddenTracker = null, spec = findTracker(h, cfg), realUrl = pair[1];
       if (spec) {
         var dest = decodeTracker(pair[1], spec);
-        if (dest && hostOf(dest)) h = hostOf(dest);
+        if (dest && hostOf(dest)) { h = hostOf(dest); realUrl = dest; }
         else hiddenTracker = h;
       }
-      var laLink = brands.lookalike(h);
+      // 公開ストレージ上の Web ページ（偽ログイン画面によく使われる）。本物の Google / Amazon のドメインなので「なりすまし」ではない
+      // A web page on public storage (often a fake login page). The domain really is Google's / Amazon's: not a look-alike.
+      // Not counted for verified official senders, nor for files (PDF, images …).
+      var pub = publicHost(h, cfg);
+      if (pub && !flaggedPublic && !(dmarcPassAligned && fromBrand) && isWebPage(realUrl)) {
+        add(50, 'r.link_public_host', { host: h });
+        flaggedPublic = dangerousLink = true;
+      }
+      var laLink = pub ? null : brands.lookalike(h);
       if (laLink && !seen[registrable(h)]) {
         seen[registrable(h)] = true;
         add(50, 'r.link_lookalike', { domain: toUnicode(h), brand: laLink });
@@ -468,7 +498,11 @@ var MailCheck = (function () {
       var su = (shown || '').match(URL_ONE);
       var sd = /^(?:www\.)?[A-Za-z0-9\-]+(?:\.[A-Za-z0-9\-]+)+\/?$/.exec(shown || '');
       var shownUrl = su ? su[0] : (sd ? sd[0] : null);
-      if (shownUrl && !flaggedMismatch) {
+      // 本文にそのまま書かれた URL は「表示」と「リンク先」が同じもの。計測リンクを復号して比べると誤検知になる
+      // A URL written out in plain text IS the link (Gmail creates such text from HTML): nothing to compare.
+      // Comparing it with the decoded tracker destination made genuine mail look deceptive.
+      var rawUrl = pair[0] === pair[1];
+      if (shownUrl && !flaggedMismatch && !rawUrl) {
         var shownHost = hostOf(/^https?:/i.test(shownUrl) ? shownUrl : 'http://' + shownUrl);
         if (shownHost && registrable(shownHost) !== registrable(h)) {
           var claimsBrand = brands.brandOfDomain(shownHost) || brands.lookalike(shownHost);
